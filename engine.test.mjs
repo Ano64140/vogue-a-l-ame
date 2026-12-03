@@ -1,0 +1,9 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {Game,PLAY_SECONDS,REST_SECONDS} from '../engine.mjs';
+test('45 secondes de jeu, puis 15 secondes de pause, puis résultat',()=>{const g=new Game();g.start();assert.equal(g.remaining,PLAY_SECONDS);g.update(45);assert.equal(g.phase,'rest');assert.equal(g.remaining,REST_SECONDS);assert.equal(g.grab(),'ignored');g.update(14);assert.equal(g.phase,'rest');g.update(1);assert.equal(g.phase,'finished');});
+test('une prise rapporte une seule cigarette par passage',()=>{const g=new Game();g.start();g.update(1.25);assert.equal(g.inReach,true);assert.equal(g.grab(),'caught');assert.equal(g.score,1);assert.equal(g.grab(),'ignored');g.update(.4);assert.equal(g.grab(),'already');assert.equal(g.score,1);});
+test('les tentatives hors de portée ne rapportent rien',()=>{const g=new Game();g.start();assert.equal(g.grab(),'miss');assert.equal(g.score,0);g.update(2);assert.equal(g.inReach,false);assert.equal(g.grab(),'miss');});
+test('la pause fige le temps et bloque la main',()=>{const g=new Game();g.start();g.update(1.25);g.suspended=true;const x=g.waiterX;g.update(8);assert.equal(g.remaining,43.75);assert.equal(g.waiterX,x);assert.equal(g.grab(),'ignored');g.suspended=false;assert.equal(g.grab(),'caught');});
+test('une nouvelle partie réinitialise tous les compteurs',()=>{const g=new Game();g.start();g.update(1.25);g.grab();g.update(45);g.update(15);g.start();assert.equal(g.phase,'playing');assert.equal(g.score,0);assert.equal(g.remaining,45);assert.equal(g.caught,false);assert.equal(g.streak,0);});
+test('le serveur revient avec un nouveau glaçon et accélère',()=>{const g=new Game();g.start();const initial=g.duration;g.update(1.25);g.grab();g.update(2.55);assert.equal(g.pass,1);assert.equal(g.caught,false);assert.ok(g.duration<initial);g.update(1.2);assert.equal(g.grab(),'caught');assert.equal(g.score,2);});

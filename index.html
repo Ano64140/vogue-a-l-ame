@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#253d37">
+  <meta name="description" content="Une terrasse, du rosé et un serveur à délester de ses glaçons. Un petit jeu de timing à partager.">
+  <title>Vogue à l’âme — Le casse des glaçons</title>
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main class="game-shell">
+  <header class="topbar">
+    <a class="wordmark" href="./" aria-label="Vogue à l’âme, accueil">Vogue à l’âme<span>LE CASSE DES GLAÇONS</span></a>
+    <div class="top-actions"><button id="sound" class="icon-button" aria-label="Activer le son" aria-pressed="false">♪<span class="sound-off">×</span></button><button id="pause" class="icon-button" aria-label="Mettre en pause" disabled>Ⅱ</button></div>
+  </header>
+  <section class="game-area" aria-label="La terrasse du restaurant">
+    <div class="hud">
+      <div class="stat"><span class="stat-label" id="clock-label">SERVICE</span><strong><span id="time">45</span><small> s</small></strong></div>
+      <div class="service-sign"><span class="sign-star">✳</span> LA VIE EN ROSÉ <span class="sign-star">✳</span></div>
+      <div class="stat score"><span class="stat-label">CIGARETTES</span><strong><span id="score">0</span><svg viewBox="0 0 60 18" aria-hidden="true"><path d="M2 5h42v9H2z" fill="#fff9e9" stroke="currentColor" stroke-width="2"/><path d="M44 5h12v9H44z" fill="#d68b53" stroke="currentColor" stroke-width="2"/></svg></strong></div>
+    </div>
+    <div class="scene-wrap">
+    <svg id="scene" class="scene" viewBox="0 0 1000 620" role="img" aria-label="Un couple à table en terrasse, une bouteille de rosé et un serveur qui passe avec des glaçons.">
+      <defs>
+        <pattern id="tiles" width="100" height="50" patternUnits="userSpaceOnUse"><path d="M0 0H100V50H0Z" fill="#d69b80" stroke="#bd7f65" stroke-width="2"/><path d="M50 0v50" stroke="#bd7f65" stroke-width="2"/></pattern>
+        <pattern id="stripes" width="100" height="100" patternUnits="userSpaceOnUse"><path d="M0 0h50v100H0" fill="#f6e8cd"/><path d="M50 0h50v100H50" fill="#a54948"/></pattern>
+        <pattern id="cloth" width="42" height="42" patternUnits="userSpaceOnUse"><rect width="42" height="42" fill="#fff1d8"/><path d="M0 10h42M10 0v42" stroke="#c55c50" stroke-width="13" opacity=".24"/></pattern>
+        <filter id="paper"><feTurbulence type="fractalNoise" baseFrequency=".65" numOctaves="3" stitchTiles="stitch"/><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncA type="linear" slope=".055"/></feComponentTransfer><feBlend in="SourceGraphic" mode="multiply"/></filter>
+        <g id="glass"><path d="M-12 0l3 32q9 12 18 0l3-32z" fill="#fff8e9" fill-opacity=".35" stroke="#624d42" stroke-width="2"/><path d="M-10 15l2 15q8 9 16 0l2-15z" fill="#e49689"/><path d="M0 38v23m-12 0h24" stroke="#624d42" stroke-width="2"/></g>
+        <g id="ice"><rect x="-10" y="-10" width="20" height="20" rx="4" fill="#d7f6f7" stroke="#72b6ba" stroke-width="2" transform="rotate(18)"/><path d="M-5-5h7M-5-5v7" stroke="white" stroke-width="3" stroke-linecap="round"/></g>
+      </defs>
+      <g filter="url(#paper)">
+      <rect width="1000" height="620" fill="#f0d7b3"/>
+      <path d="M0 240h1000v220H0z" fill="#e5c29b"/>
+      <path d="M0 440h1000v180H0z" fill="url(#tiles)"/>
+      <path d="M0 439h1000" stroke="#ae785e" stroke-width="7"/>
+      <g fill="#34564b" stroke="#263c33" stroke-width="6"><path d="M58 144h138v266H58z"/><path d="M805 144h138v266H805z"/></g>
+      <g stroke="#6f8970" stroke-width="4"><path d="M70 168h114m-114 19h114m-114 19h114m-114 19h114m-114 19h114m-114 19h114m-114 19h114m-114 19h114m-114 19h114m-114 19h114m-114 19h114"/><path d="M817 168h114m-114 19h114m-114 19h114m-114 19h114m-114 19h114m-114 19h114m-114 19h114m-114 19h114m-114 19h114m-114 19h114m-114 19h114"/></g>
+      <path d="M258 175q0-110 112-110t112 110v238H258z" fill="#b5785f" stroke="#d7b28a" stroke-width="14"/><path d="M278 179q0-89 92-89t92 89v219H278z" fill="#38453d"/><path d="M370 90v307m-93-186h185" stroke="#b58a64" stroke-width="8"/>
+      <rect x="544" y="175" width="166" height="191" rx="5" fill="#334b40" stroke="#bd926b" stroke-width="9"/><text x="627" y="215" text-anchor="middle" fill="#f2e7cb" font-size="20" font-family="Georgia" font-style="italic">Le menu du jour</text><path d="M575 234h105m-105 51h105m-105 50h105" stroke="#c0c6a9" stroke-width="2"/><text x="627" y="265" text-anchor="middle" fill="#f2e7cb" font-size="16" font-family="Georgia">Rosé bien frais</text><text x="627" y="316" text-anchor="middle" fill="#f2e7cb" font-size="16" font-family="Georgia">Glaçons à volonté*</text><text x="627" y="350" text-anchor="middle" fill="#c0c6a9" font-size="12" font-family="Georgia">*enfin, presque.</text>
+      <path d="M-20 0h1040v88q-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0-25 34-50 0z" fill="url(#stripes)" stroke="#7c4140" stroke-width="3"/>
+      <path d="M0 20h1000" stroke="#fff4d7" stroke-width="4" opacity=".55"/>
+      <g id="waiter" transform="translate(1100 0)">
+        <ellipse cx="0" cy="450" rx="68" ry="10" fill="#865e4c" opacity=".18"/>
+        <g id="waiter-legs" stroke="#293c38" stroke-width="23" stroke-linecap="round"><path id="leg-left" d="M-17 366l-13 72"/><path id="leg-right" d="M17 366l20 72"/></g>
+        <path d="M-40 239q40-20 80 0l12 107-19 31h-66l-19-31z" fill="#fff3d9" stroke="#343d35" stroke-width="3"/>
+        <path d="M-28 236l28 37 28-37v95h-56z" fill="#33443e"/><path d="M-27 310h54l9 65h-72z" fill="#e9e1c8" stroke="#343d35" stroke-width="3"/>
+        <path d="M-4 241l-13-7v19l15-8 17 8v-19z" fill="#a44845"/>
+        <path d="M-37 250l-27 47-42-10" fill="none" stroke="#fff3d9" stroke-width="22" stroke-linecap="round"/><path d="M-102 287h-21" stroke="#dfab81" stroke-width="15" stroke-linecap="round"/>
+        <path d="M37 251l20 57" stroke="#fff3d9" stroke-width="21" stroke-linecap="round"/><circle cx="58" cy="314" r="11" fill="#dfab81"/>
+        <ellipse cx="0" cy="196" rx="35" ry="41" fill="#dfab81" stroke="#343d35" stroke-width="3"/>
+        <path d="M-34 191q-8-50 34-44 42-1 35 42l-12-24-54 9z" fill="#343d35"/><path d="M-14 208q14-13 28 0-14 7-28 0" fill="#343d35"/><circle cx="-12" cy="190" r="3" fill="#343d35"/><circle cx="12" cy="190" r="3" fill="#343d35"/>
+        <path d="M-158 286h83" stroke="#343d35" stroke-width="6" stroke-linecap="round"/>
+        <g id="bucket"><path d="M-148 243h63l-8 41h-47z" fill="#b6c8c0" stroke="#415e58" stroke-width="3"/><ellipse cx="-116" cy="243" rx="32" ry="7" fill="#eaf9ed" stroke="#415e58" stroke-width="3"/><use href="#ice" x="-130" y="241"/><use href="#ice" x="-110" y="235"/><use href="#ice" x="-96" y="244"/></g>
+      </g>
+      <g id="hero">
+        <path d="M331 523l-12-104q53-41 105 0l15 104" fill="#9c5e43" stroke="#654d3c" stroke-width="5"/>
+        <path d="M317 478l9-101q10-39 49-39h32q47 2 53 43l9 97z" fill="#fff6dd" stroke="#514e3d" stroke-width="3"/>
+        <path d="M355 345l33 38 32-37m-33 38v85" fill="none" stroke="#e1cfa6" stroke-width="5"/>
+        <path d="M335 374l-21 73 37 5" fill="none" stroke="#d6a780" stroke-width="21" stroke-linecap="round"/>
+        <path id="reaching-arm" d="M445 378 Q466 415 493 430" fill="none" stroke="#d6a780" stroke-width="21" stroke-linecap="round"/>
+        <image id="hero-head" href="assets/head.png" x="319" y="211" width="145" height="166" preserveAspectRatio="xMidYMax meet"/>
+      </g>
+      <ellipse cx="511" cy="574" rx="219" ry="24" fill="#8b5e46" opacity=".23"/>
+      <path d="M379 478l-28 128m272-128 29 128" stroke="#4b5748" stroke-width="14"/>
+      <ellipse cx="500" cy="468" rx="203" ry="64" fill="#745b40" stroke="#624e39" stroke-width="4"/>
+      <path d="M297 468q203 93 406 0v53q-203 74-406 0z" fill="url(#cloth)" stroke="#b5906e" stroke-width="2"/>
+      <ellipse cx="500" cy="461" rx="204" ry="59" fill="url(#cloth)" stroke="#b5906e" stroke-width="2"/>
+      <g fill="#fff8e6" stroke="#b9aa89" stroke-width="2"><ellipse cx="393" cy="461" rx="39" ry="14"/><ellipse cx="598" cy="461" rx="39" ry="14"/></g>
+      <path d="M475 383v-39h17v39l11 15v55q-19 13-38 0v-55z" fill="#cf9e70" fill-opacity=".75" stroke="#45614e" stroke-width="3"/><path d="M475 344h17v15h-17z" fill="#527756"/><path d="M466 413h36v29h-36z" fill="#fff2cd"/><text x="484" y="431" text-anchor="middle" font-size="11" font-family="Georgia" fill="#95524f">ROSÉ</text>
+      <use href="#glass" x="440" y="409"/><use href="#glass" x="551" y="427"/>
+      <g id="partner"><path d="M578 589v-49q0-45 63-45t63 45v49" fill="#466e74" stroke="#344e52" stroke-width="3"/><path d="M601 507q-19-23-15-52 3-44 53-44t53 44q4 29-16 52" fill="#493e34" stroke="#363e32" stroke-width="3"/><path d="M586 451q-1-42 53-42 49 0 53 42-30-14-53-6-28-13-53 6" fill="#393d32"/><path d="M575 610v-45h135v45" fill="#a26b47" stroke="#684b37" stroke-width="6"/><path d="M589 575v35m25-35v35m25-35v35m25-35v35m25-35v35" stroke="#775038" stroke-width="4"/></g>
+      <g id="plant"><path d="M39 523h85l-14 69H53z" fill="#ac5845" stroke="#7d4e3d" stroke-width="4"/><path d="M82 535V366m0 103q-55-1-55-49 53 0 55 49m0-31q50-2 53-48-50-1-53 48m0-36q-35-15-30-55 39 5 30 55m0 94q55-1 61-40-45-10-61 40" fill="#587a4c" stroke="#3e6240" stroke-width="5"/></g>
+      <g transform="translate(920 -25) scale(-.8 1.05)"><use href="#plant"/></g>
+      </g>
+      <g id="effects"></g>
+    </svg>
+    <div id="cue" class="cue" aria-hidden="true">Le serveur arrive…</div>
+    <div id="feedback" class="feedback" aria-live="polite"></div>
+    </div>
+    <div class="bottom-controls"><div class="hint"><span class="hint-line"></span><span id="hint">Attendez le bon moment.</span></div><button id="grab" class="hand-button" disabled aria-label="Tendre la main et attraper un glaçon"><svg viewBox="0 0 64 64" aria-hidden="true"><path d="M18 37V22q0-6 5-6t5 6v10-20q0-6 5-6t5 6v20-16q0-6 5-6t5 6v19-11q0-6 5-6t5 6v21q0 17-17 18H30q-7-1-12-8L7 41q-4-6 1-9 4-2 10 5z" fill="#f3d9b1" stroke="#263d35" stroke-width="3" stroke-linejoin="round"/></svg><span>ATTRAPER</span></button><div class="hint right-hint"><span id="combo">Un glaçon = une clope.</span><span class="hint-line"></span></div></div>
+    <div class="overlay" id="overlay">
+      <div class="intro-card" id="intro-card"><span class="eyebrow" id="overlay-eyebrow">UN DÉJEUNER PRESQUE TRANQUILLE</span><h1 id="overlay-title">Vogue<br>à l’âme<span class="title-dot">.</span></h1><p id="overlay-copy">Le rosé est servi.<br>Il ne manque que les glaçons du serveur.</p><div id="instructions" class="instructions"><span>45 s de service</span><i>✳</i><span>15 s de pause clope</span></div><button id="start" class="start-button">À table !</button><p class="micro" id="overlay-note">Touchez la main au bon moment.<br>Chaque glaçon attrapé vous rapporte une cigarette.</p><p id="record" class="record"></p></div>
+    </div>
+  </section>
+  <footer><span>DU ROSÉ, DES GLAÇONS & UN PEU DE CULOT.</span><span>Un petit jeu à prendre au second degré.</span></footer>
+</main>
+<script type="module" src="game.mjs"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "name": "vogue-a-l-ame",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Un jeu de terrasse et de timing, prêt pour GitHub Pages.",
+  "scripts": { "test": "node --test tests/engine.test.mjs", "start": "node serve.mjs" }
+}
